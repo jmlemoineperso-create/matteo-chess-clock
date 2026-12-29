@@ -1,6 +1,6 @@
 # Installer l'application
 
-Il suffit du lien de l'application. Aucun magasin d'applications, aucun compte.
+Il suffit du lien de l'application. Aucun magasin d'applications, aucun compte. Sur Android, un fichier APK s'installe aussi directement, sans lien.
 
 ## iPhone et iPad
 
@@ -18,6 +18,14 @@ Il suffit du lien de l'application. Aucun magasin d'applications, aucun compte.
 3. Confirmez avec **Installer**.
 
 Le bouton **Installer sur cet appareil** apparaît aussi dans l'application, page « Installer et partager ».
+
+## Android, avec le fichier APK
+
+1. Téléchargez `matteo.apk` sur le téléphone, puis ouvrez-le depuis la notification ou le dossier **Téléchargements**.
+2. La première fois, Android demande l'autorisation d'installer des applis inconnues : touchez **Paramètres**, activez l'autorisation pour l'application qui ouvre le fichier, puis revenez en arrière.
+3. Touchez **Installer**. Si Google Play Protect propose une analyse, acceptez-la.
+
+Il faut Android 7 ou plus récent. Pour mettre à jour, ouvrez le nouvel APK sans désinstaller l'ancienne version : les parties et les réglages sont conservés. Désinstaller les efface. L'application du navigateur et celle de l'APK ne partagent pas leurs données.
 
 ## Windows
 

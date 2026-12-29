@@ -4,21 +4,7 @@ L'application est un dossier de fichiers statiques : `dist/`. N'importe quel hé
 
 Les chemins sont relatifs : l'application marche à la racine d'un domaine ou dans un sous-dossier.
 
-## Hostinger (hébergement retenu)
-
-1. Dans le tableau de bord Hostinger : **Websites**, puis **Add website**.
-2. Choisissez **PHP/HTML website**, puis votre domaine, un sous-domaine, ou **Continue with temporary domain**.
-3. Choisissez **Upload website files** et envoyez `matteo-site-a-mettre-en-ligne.zip`.
-4. Vérifiez que `index.html` se trouve directement dans `public_html`, pas dans un sous-dossier.
-5. Vérifiez que l'adresse s'ouvre en `https://`.
-
-Pour une **mise à jour** : gestionnaire de fichiers, `public_html`, envoyez le nouveau zip et extrayez-le par-dessus.
-
-N'utilisez pas un domaine où se trouve déjà un autre site : ses fichiers pourraient être remplacés. Préférez un sous-domaine, par exemple `echecs.votre-domaine.fr`.
-
-Le fichier `.htaccess` fourni règle les en-têtes nécessaires. Guide officiel : <https://www.hostinger.com/support/1583214-how-to-add-a-website-in-hostinger/>.
-
-## Option A : GitHub Pages
+## Option A : GitHub Pages (retenue)
 
 Gratuit pour un dépôt **public**. Pour un dépôt privé, GitHub demande une offre payante.
 
@@ -37,22 +23,36 @@ Gratuit pour un dépôt **public**. Pour un dépôt privé, GitHub demande une o
 
 Copiez le contenu de `dist/` et activez HTTPS. Servez `sw.js` et `index.html` avec `Cache-Control: no-cache`, sinon les mises à jour arriveront en retard. Le type de `manifest.webmanifest` doit être `application/manifest+json`.
 
+## Option D : Hostinger
+
+1. Dans le tableau de bord Hostinger : **Websites**, puis **Add website**.
+2. Choisissez **PHP/HTML website**, puis votre domaine, un sous-domaine, ou **Continue with temporary domain**.
+3. Choisissez **Upload website files** et envoyez `matteo-site-a-mettre-en-ligne.zip`.
+4. Vérifiez que `index.html` se trouve directement dans `public_html`, pas dans un sous-dossier.
+5. Vérifiez que l'adresse s'ouvre en `https://`.
+
+Pour une **mise à jour** : gestionnaire de fichiers, `public_html`, envoyez le nouveau zip et extrayez-le par-dessus.
+
+N'utilisez pas un domaine où se trouve déjà un autre site : ses fichiers pourraient être remplacés. Préférez un sous-domaine, par exemple `echecs.votre-domaine.fr`.
+
+Le fichier `.htaccess` fourni règle les en-têtes nécessaires. Guide officiel : <https://www.hostinger.com/support/1583214-how-to-add-a-website-in-hostinger/>.
+
 ## Contrôle après mise en ligne
 
 1. Ouvrez l'adresse, puis la page « Installer et partager » : « Prête à fonctionner hors connexion » doit être coché.
 2. Coupez le réseau et rechargez : l'application doit s'ouvrir.
 3. Gardez la même adresse ensuite. Les parties et réglages sont liés à elle : en changer les laisserait sur l'ancienne.
 
-## Plus tard : magasins d'applications avec Capacitor
+## Application Android (fichier APK)
 
-`capacitor.config.json` est prêt. Rien n'est installé tant que ce n'est pas utile.
+Le projet natif est dans `android/`, construit avec Capacitor 8. Il faut Java 21 et le SDK Android 36.
 
 ```bash
-npm install @capacitor/core && npm install -D @capacitor/cli
-npm install @capacitor/ios @capacitor/android
-npm run build
-npx cap add android && npx cap add ios
-npx cap sync
+MATTEO_KEYSTORE_PROPERTIES=/chemin/keystore.properties npm run android:apk
 ```
 
-Publier demande un compte développeur payant chez Apple et chez Google, et un Mac pour la version iOS. Aucune version native n'a été construite ni testée à ce jour.
+Le fichier obtenu est `android/app/build/outputs/apk/release/app-release.apk`. `keystore.properties` contient `storeFile`, `keyAlias` et `storePassword`.
+
+- **Gardez la clé de signature** hors du dépôt. Sans elle, une nouvelle version ne s'installe plus par-dessus l'ancienne.
+- À chaque APK distribué, augmentez `versionCode` dans `android/app/build.gradle` et `version` dans `package.json`.
+- Le Play Store demande un compte développeur Google payant. Une version iPhone demande un compte Apple payant et un Mac : elle n'a pas été construite.

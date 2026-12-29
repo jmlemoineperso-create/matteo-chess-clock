@@ -1,3 +1,4 @@
+import { NATIVE } from '../../app/native-bridge'
 import { useEffect } from 'react'
 import { game, useGame } from '../../app/game'
 import { go } from '../../app/router'
@@ -15,7 +16,7 @@ const LINKS: [string, string, IconName][] = [
   ['themes', 'Thèmes', 'palette'],
   ['reglages', 'Réglages', 'gear'],
   ['regles', 'Règles des modes', 'book'],
-  ['installer', 'Installer et partager', 'phone'],
+  ['installer', NATIVE ? 'État de l’application' : 'Installer et partager', 'phone'],
 ]
 
 export function Home() {

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { game } from './game'
+import { NATIVE } from './native-bridge'
 
 interface InstallPrompt extends Event {
   prompt(): Promise<void>
@@ -27,7 +28,7 @@ export function registerPwa() {
     prompt = null
     emit()
   })
-  if (!import.meta.env.PROD || PREVIEW || !('serviceWorker' in navigator)) return
+  if (!import.meta.env.PROD || PREVIEW || NATIVE || !('serviceWorker' in navigator)) return
   void navigator.serviceWorker.ready.then(() => {
     offlineReady = true
     emit()

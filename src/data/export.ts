@@ -1,4 +1,5 @@
 import { describe, type Side } from '../engine'
+import { NATIVE, native } from '../app/native-bridge'
 import type { GameRecord } from './games'
 
 const RESULT_LABEL: Record<string, string> = {
@@ -49,8 +50,16 @@ export function movesCsv(list: GameRecord[]): string {
 export const gamesJson = (list: GameRecord[]) =>
   JSON.stringify({ application: 'MATTEO — CHESS CLOCK PRO', version: 1, unite: 'ms', parties: list }, null, 2)
 
-/** Enregistre un fichier, ou ouvre la feuille de partage sur iPhone et iPad installés. */
+/** Enregistre un fichier : choix du dossier sur Android natif, feuille de partage sur iPhone et iPad installés. */
 export async function saveFile(name: string, content: string, type: string) {
+  if (NATIVE) {
+    try {
+      await native.saveFile({ name, type, content })
+    } catch {
+      alert("Le fichier n'a pas pu être enregistré. Choisissez un autre dossier.")
+    }
+    return
+  }
   const file = new File([content], name, { type })
   const standaloneIos = (navigator as { standalone?: boolean }).standalone === true
   if (standaloneIos && navigator.canShare?.({ files: [file] })) {

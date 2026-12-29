@@ -85,6 +85,19 @@ for (const s of [192, 512]) {
   out(`icons/icon-${s}.png`, await png(icon(0.86, 20), s))
   out(`icons/maskable-${s}.png`, await png(icon(0.64), s))
 }
+// Android natif : zone sûre de 66/108 pour l'icône adaptative, de 2/3 pour l'écran de lancement.
+const RES = 'android/app/src/main/res'
+const res = (f, data) => {
+  mkdirSync(`${RES}/${f.split('/')[0]}`, { recursive: true })
+  writeFileSync(`${RES}/${f}`, data)
+}
+for (const [dpi, k] of [['mdpi', 1], ['hdpi', 1.5], ['xhdpi', 2], ['xxhdpi', 3], ['xxxhdpi', 4]]) {
+  res(`mipmap-${dpi}/ic_launcher.png`, await png(icon(0.86, 20), 48 * k))
+  res(`mipmap-${dpi}/ic_launcher_round.png`, await png(icon(0.66, 50), 48 * k))
+  res(`mipmap-${dpi}/ic_launcher_foreground.png`, await png(icon(0.49), 108 * k))
+  res(`mipmap-${dpi}/ic_launcher_monochrome.png`, await png(svg('-108 -118 416 416', inner('#ffffff')), 108 * k))
+  res(`drawable-${dpi}/splash_icon.png`, await png(svg('-90 -100 380 380', inner()), 288 * k))
+}
 out('icons/monochrome-512.png', await png(emblem('#ffffff'), 512))
 out('icons/apple-touch-icon.png', await png(icon(0.8), 180))
 out('logo/matteo-icon-1024.png', await png(icon(0.8), 1024))

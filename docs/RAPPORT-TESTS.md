@@ -8,6 +8,9 @@ Série du 29 décembre 2026.
 | Application complète dans Chromium | 98 | 98 |
 | Application complète dans WebKit, moteur de Safari (format iPhone 15) | 35 | 35 |
 | Application complète dans Firefox (ordinateur) | 35 | 35 |
+| Interface Android, avec le vrai pont Capacitor et une fausse partie Java | 4 | 4 |
+
+L'APK a été construit, signé et contrôlé (signature v2, alignement, autorisations). Il n'a été lancé sur aucun téléphone ni émulateur.
 
 ## Ce qui n'a pas été testé
 

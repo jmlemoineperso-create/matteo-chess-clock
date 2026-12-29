@@ -2,5 +2,10 @@
   "appId": "fr.matteo.chessclock",
   "appName": "Matteo",
   "webDir": "dist",
-  "backgroundColor": "#0a1326"
+  "backgroundColor": "#0a1326",
+  "server": { "errorPath": "webview.html" },
+  "android": { "minWebViewVersion": 111 },
+  "plugins": {
+    "SystemBars": { "style": "DARK", "insetsHandling": "native", "initialViewportFitValueHint": "cover" }
+  }
 }

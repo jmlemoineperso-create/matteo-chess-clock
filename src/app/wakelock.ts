@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { NATIVE, native } from './native-bridge'
 
 export type WakeStatus = 'off' | 'on' | 'unsupported' | 'refused'
 
@@ -15,6 +16,11 @@ function set(next: WakeStatus) {
 }
 
 async function sync() {
+  if (NATIVE) {
+    // Android rallume lui-même ce réglage au retour dans l'application.
+    const on = wanted
+    return native.keepAwake({ on }).then(() => set(on ? 'on' : 'off'), () => set('refused'))
+  }
   if (!wanted) {
     const s = sentinel
     sentinel = null
@@ -46,7 +52,7 @@ async function sync() {
 
 export const wakeLock = {
   want(on: boolean) {
-    if (on === wanted && (sentinel || !on)) return
+    if (on === wanted && (sentinel || NATIVE || !on)) return
     wanted = on
     void sync()
   },
