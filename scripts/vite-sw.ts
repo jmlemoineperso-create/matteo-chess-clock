@@ -25,7 +25,7 @@ export function serviceWorker(): Plugin {
       const template = readFileSync(join(root, 'src/sw.js'), 'utf8')
       const hash = createHash('sha256').update(template)
       // Les écrans de lancement iOS sont lus par le système à l'installation : inutile de les stocker.
-      const publicFiles = walk(join(root, 'public')).filter((f) => !/splash|logo[\\/]|_headers|\.nojekyll/.test(f))
+      const publicFiles = walk(join(root, 'public')).filter((f) => !/splash|logo[\\/]|_headers|\.nojekyll|\.htaccess/.test(f))
       for (const f of publicFiles) hash.update(readFileSync(f))
       for (const [name, item] of Object.entries(bundle)) {
         hash.update(name)
