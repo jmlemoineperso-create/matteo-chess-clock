@@ -1,0 +1,113 @@
+/*
+ * --dw / --pw : chasse d'un chiffre et d'un signe (: .), en em. Chaque caractère
+ * occupe une case fixe, donc les chiffres ne bougent jamais d'un pixel.
+ */
+:root,
+[data-theme='wolf'] {
+  --bg: #0a1326;
+  --panel: #111e38;
+  --panel2: #1a2b4c;
+  --line: #2c4166;
+  --ink: #eef4fc;
+  --muted: #a3b6d1;
+  --accent: #38b6ff;
+  --on-accent: #04101f;
+  --zone-white: linear-gradient(180deg, #16284a, #0c1730);
+  --zone-black: linear-gradient(180deg, #0a1326, #0e1a36);
+  --scrim: 10 19 38;
+  --digit: #f4f8fd;
+  --digit-font: 'Saira XC';
+  --dw: 0.445;
+  --pw: 0.23;
+  --dh: 0.72;
+}
+[data-theme='championship'] {
+  --bg: #000;
+  --panel: #121212;
+  --panel2: #232323;
+  --line: #474747;
+  --ink: #fff;
+  --muted: #b8b8b8;
+  --accent: #fff;
+  --on-accent: #000;
+  --zone-white: #fff;
+  --zone-black: #000;
+  --scrim: 0 0 0;
+  --digit: #fff;
+  --digit-font: 'Barlow Condensed';
+  --dw: 0.46;
+  --pw: 0.24;
+  --dh: 0.72;
+}
+[data-theme='nitro'] {
+  --bg: #0c0c0e;
+  --panel: #17171a;
+  --panel2: #242429;
+  --line: #3b3b42;
+  --ink: #f3f3f5;
+  --muted: #b0b1b8;
+  --accent: #ff3b30;
+  --on-accent: #150201;
+  --zone-white: #0c0c0e;
+  --zone-black: #0c0c0e;
+  --scrim: 5 5 6;
+  --digit: #ff4a3d;
+  --digit-font: 'DSEG7';
+  --dw: 0.83;
+  --pw: 0.26;
+  --dh: 1;
+}
+[data-theme='bear'] {
+  --bg: #0d120d;
+  --panel: #172019;
+  --panel2: #233026;
+  --line: #3d4c3f;
+  --ink: #f6efe3;
+  --muted: #b9b7a4;
+  --accent: #d99a4e;
+  --on-accent: #1a0f04;
+  --zone-white: linear-gradient(180deg, #24332a, #121b14);
+  --zone-black: linear-gradient(180deg, #111812, #0b100c);
+  --scrim: 11 16 11;
+  --digit: #fbe6c8;
+  --digit-font: 'Shoulders';
+  --dw: 0.5;
+  --pw: 0.26;
+  --dh: 0.74;
+}
+[data-theme='jurassic'] {
+  --bg: #0a1a13;
+  --panel: #11271c;
+  --panel2: #1b3828;
+  --line: #315541;
+  --ink: #fbf3df;
+  --muted: #afc3ab;
+  --accent: #ffb52e;
+  --on-accent: #1d1200;
+  --zone-white: radial-gradient(120% 90% at 50% 20%, #1d4a33, #0c2118);
+  --zone-black: radial-gradient(120% 90% at 50% 20%, #12301f, #081610);
+  --scrim: 8 22 15;
+  --digit: #ffc552;
+  --digit-font: 'Saira Stencil';
+  --dw: 0.66;
+  --pw: 0.32;
+  --dh: 0.74;
+}
+[data-theme='quantum'] {
+  --bg: #0c0a24;
+  --panel: #161338;
+  --panel2: #231e52;
+  --line: #3e3684;
+  --ink: #f1efff;
+  --muted: #b3aedd;
+  --accent: #4fb4ff;
+  --on-accent: #050d1f;
+  --zone-white: linear-gradient(160deg, #1f1758, #0d0b2b);
+  --zone-black: linear-gradient(160deg, #0d1238, #0b0820);
+  --scrim: 12 10 36;
+  --digit: #e9f4ff;
+  --digit-font: 'Azeret';
+  --dw: 0.61;
+  --pw: 0.34;
+  --dh: 0.74;
+}

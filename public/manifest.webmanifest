@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "MATTEO — CHESS CLOCK PRO",
+  "short_name": "Matteo",
+  "description": "Pendule d'échecs précise, gratuite et hors connexion. Designed for Matteo.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0a1326",
+  "theme_color": "#0a1326",
+  "categories": ["games", "sports", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/monochrome-512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome" }
+  ],
+  "shortcuts": [
+    { "name": "Pendule", "url": "./#/pendule" },
+    { "name": "Entraînement", "url": "./#/entrainement" },
+    { "name": "Statistiques", "url": "./#/statistiques" }
+  ]
+}

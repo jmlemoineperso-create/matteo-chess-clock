@@ -1,0 +1,10 @@
+/* Polices sous licence OFL, embarquées pour fonctionner hors connexion. */
+@font-face { font-family: 'Barlow'; font-weight: 400 500; font-display: swap; src: url('@fontsource/barlow/files/barlow-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 600 800; font-display: swap; src: url('@fontsource/barlow/files/barlow-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 400 800; font-display: swap; src: url('@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 400 800; font-style: italic; font-display: swap; src: url('@fontsource/barlow-condensed/files/barlow-condensed-latin-700-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Saira XC'; font-display: swap; src: url('@fontsource/saira-extra-condensed/files/saira-extra-condensed-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Shoulders'; font-display: swap; src: url('@fontsource/big-shoulders-display/files/big-shoulders-display-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Saira Stencil'; font-display: swap; src: url('@fontsource/saira-stencil-one/files/saira-stencil-one-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Azeret'; font-display: swap; src: url('@fontsource/azeret-mono/files/azeret-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DSEG7'; font-display: swap; src: url('../../node_modules/dseg/fonts/DSEG7-Classic/DSEG7Classic-BoldItalic.woff2') format('woff2'); }

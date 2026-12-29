@@ -1,0 +1,43 @@
+{
+  "name": "matteo-chess-clock-pro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MATTEO — CHESS CLOCK PRO. Designed for Matteo.",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "vite build --mode single && node scripts/single-file.mjs",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "assets": "node scripts/generate-assets.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@fontsource/azeret-mono": "^6.0.1",
+    "@fontsource/barlow": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/big-shoulders-display": "^6.0.1",
+    "@fontsource/saira-extra-condensed": "^6.0.1",
+    "@fontsource/saira-stencil-one": "^6.0.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "dseg": "^0.46.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

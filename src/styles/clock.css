@@ -1,0 +1,287 @@
+.clock {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  background: var(--bg);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.clock[data-layout='face'] {
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.clock[data-layout='side'] {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+/* ---- zone d'un joueur : un seul grand bouton ---- */
+.zone {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  color: var(--ink);
+  text-align: center;
+  touch-action: none;
+  padding: 0;
+  outline-offset: -8px;
+}
+.zone[data-side='white'] {
+  background: var(--zone-white);
+}
+.zone[data-side='black'] {
+  background: var(--zone-black);
+}
+.clock[data-layout='face'] .zone:first-child {
+  rotate: 180deg;
+}
+/* Encoches et coins arrondis : chaque zone garde ses textes à l'abri. */
+.zone-head {
+  padding: 0.9rem 1.25rem 0;
+}
+.zone-foot {
+  padding: 0 1.25rem 0.9rem;
+}
+.clock[data-layout='face'] .zone:first-child .zone-foot {
+  padding-bottom: calc(0.9rem + env(safe-area-inset-top));
+}
+.clock[data-layout='face'] .zone:last-child .zone-foot {
+  padding-bottom: calc(0.9rem + env(safe-area-inset-bottom));
+}
+.clock[data-layout='side'] .zone-head {
+  padding-top: calc(0.9rem + env(safe-area-inset-top));
+}
+.clock[data-layout='side'] .zone-foot {
+  padding-bottom: calc(0.9rem + env(safe-area-inset-bottom));
+}
+.clock[data-layout='side'] .zone:first-child > :not(svg) {
+  margin-left: env(safe-area-inset-left);
+}
+.clock[data-layout='side'] .zone:last-child > :not(svg) {
+  margin-right: env(safe-area-inset-right);
+}
+
+.zone-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.55;
+}
+.zone[data-active='true'] .zone-art,
+.clock[data-status='ready'] .zone-art {
+  opacity: 1;
+}
+/* Voile derrière les chiffres : la lisibilité passe avant le décor. */
+.zone-scrim {
+  position: absolute;
+  inset: 0;
+}
+.zone-art + .zone-scrim {
+  background:
+    radial-gradient(56% 24% at 50% 56%, rgb(var(--scrim) / 0.72), rgb(var(--scrim) / 0.5) 60%, transparent),
+    linear-gradient(180deg, rgb(var(--scrim) / 0.55), transparent 26%);
+}
+.zone > :not(.zone-art, .zone-scrim, .zone-rim) {
+  position: relative;
+}
+.zone-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 0 solid transparent;
+}
+.zone[data-active='true'] .zone-rim {
+  border: 7px solid var(--zone-accent, var(--accent));
+}
+
+.digits {
+  align-self: center;
+  justify-self: center;
+  display: flex;
+  justify-content: center;
+  font-family: var(--digit-font), 'Barlow Condensed', monospace;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--digit-custom, var(--digit));
+  /* La plus petite des deux limites : largeur disponible ou hauteur disponible. */
+  font-size: calc(min(88cqw / var(--ems), 46cqh / var(--dh)) * var(--scale));
+  height: 1em;
+}
+.digits > span {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  width: calc(var(--dw) * 1em);
+}
+.digits > span.sep {
+  width: calc(var(--pw) * 1em);
+}
+.zone[data-active='false'] .digits {
+  opacity: 0.72;
+}
+.clock[data-status='ready'] .digits,
+.clock[data-status='finished'] .digits,
+[data-contrast='high'] .digits {
+  opacity: 1 !important;
+}
+.zone-head {
+  text-shadow: 0 1px 3px rgb(var(--scrim) / 0.9);
+}
+.zone[data-side='white']:where([data-theme='championship'] *) .zone-head {
+  text-shadow: none;
+}
+.zone-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.05rem, 6cqmin, 1.9rem);
+  line-height: 1.15;
+}
+.zone-sub {
+  font-size: clamp(0.85rem, 4cqmin, 1.15rem);
+  line-height: 1.3;
+}
+
+/* ---- alertes : couleur, toujours doublée d'un pictogramme ---- */
+.zone[data-level='1'] .digits { color: #ffd166; }
+.zone[data-level='2'] .digits { color: #ff9f40; }
+.zone[data-level='3'] .digits { color: #ff7a6e; }
+.zone[data-level='1'] { --zone-accent: #ffd166; }
+.zone[data-level='2'] { --zone-accent: #ff9f40; }
+.zone[data-level='3'] { --zone-accent: #ff5a4d; }
+.zone[data-flag='true'] {
+  background: #7a0f0a;
+  --zone-accent: #fff;
+}
+.zone[data-flag='true'] .digits,
+.zone[data-flag='true'] {
+  color: #fff;
+}
+.zone[data-flag='true'] .zone-art,
+.zone[data-flag='true'] .zone-scrim {
+  display: none;
+}
+@keyframes blink {
+  50% { opacity: 0.25; }
+}
+.zone[data-blink='true'][data-level='3'] .digits {
+  animation: blink 1s steps(2, jump-none) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .zone[data-blink='true'] .digits { animation: none !important; }
+}
+
+/* Chiffres déjà rouges ou ambrés : l'alerte doit trancher avec la couleur du thème. */
+[data-theme='nitro'] .zone[data-level='3'] .digits { color: #fff; }
+[data-theme='jurassic'] .zone[data-level='1'] .digits { color: #fff4cf; }
+
+/* ---- Championship : le camp se lit à la couleur du fond ---- */
+[data-theme='championship'] .zone[data-side='white']:not([data-flag='true']) {
+  color: #000;
+  --digit: #000;
+}
+[data-theme='championship'] .zone[data-side='white'][data-active='true'] { --zone-accent: #0a7d32; }
+[data-theme='championship'] .zone[data-side='black'][data-active='true'] { --zone-accent: #3ecf7a; }
+[data-theme='championship'] .zone[data-active='true'] .zone-rim { border-width: 12px; }
+[data-theme='championship'] .zone[data-side='white'][data-level='1'] .digits { color: #7a5200; }
+[data-theme='championship'] .zone[data-side='white'][data-level='2'] .digits { color: #a03c00; }
+[data-theme='championship'] .zone[data-side='white'][data-level='3'] .digits { color: #b80d00; }
+[data-theme='championship'] .zone[data-side='white'][data-active='false']:not([data-flag='true']) { background: #d6d6d6; }
+[data-theme='championship'] .clock[data-status='ready'] .zone[data-side='white'] { background: #fff !important; }
+[data-theme='championship'] .digits { opacity: 1 !important; }
+
+/* ---- Contraste renforcé : aplats, sans décor ---- */
+[data-contrast='high'] .zone-art,
+[data-contrast='high'] .zone-scrim { display: none; }
+[data-contrast='high']:not([data-theme='championship']) .zone:not([data-flag='true']) { background: #000; --digit: #fff; }
+[data-contrast='high']:not([data-theme='championship']) .zone[data-active='true']:not([data-flag='true']) { background: #1c1c1c; }
+[data-contrast='high'] { --muted: #dcdcdc; --line: #8a8a8a; }
+
+/* ---- Nitro : rampe de diodes et chiffres éteints en filigrane ---- */
+.leds {
+  display: flex;
+  justify-content: center;
+  gap: clamp(2px, 1cqw, 6px);
+  margin-top: 0.55rem;
+}
+.leds i {
+  width: min(3cqw, 18px);
+  height: min(1.8cqh, 9px);
+  min-height: 5px;
+  border-radius: 2px;
+  background: #2b2b30;
+}
+.leds i[data-on='true'] { background: #35d06a; }
+.leds i[data-on='true']:nth-child(-n + 10) { background: #ffb020; }
+.leds i[data-on='true']:nth-child(-n + 5) { background: #ff3b30; }
+[data-theme='nitro'] .zone[data-active='true'] .digits { text-shadow: 0 0 0.16em rgb(255 60 48 / 0.45); }
+[data-theme='nitro'] .digits > span { position: relative; }
+[data-theme='nitro'] .digits > span:not(.sep)::before {
+  content: '8';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  opacity: 0.1;
+  text-shadow: none;
+}
+
+/* ---- barre centrale ---- */
+.bar {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background: var(--bg);
+}
+.clock[data-layout='face'] .bar {
+  min-height: 76px;
+  padding: 0 max(0.5rem, env(safe-area-inset-right)) 0 max(0.5rem, env(safe-area-inset-left));
+  border-block: 1px solid var(--line);
+}
+.clock[data-layout='side'] .bar {
+  flex-direction: column;
+  width: 84px;
+  padding-block: max(0.4rem, env(safe-area-inset-top)) max(0.4rem, env(safe-area-inset-bottom));
+  border-inline: 1px solid var(--line);
+}
+.bar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 1 1 0;
+  max-width: 88px;
+  min-width: 0;
+  min-height: 56px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  color: var(--ink);
+}
+.clock[data-layout='side'] .bar-btn {
+  flex: 0 1 60px;
+  width: 78px;
+  min-height: 44px;
+}
+.bar-btn:disabled { opacity: 0.35; }
+.bar-btn:active:not(:disabled) { background: var(--panel2); }
+.bar-main {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  margin-inline: 0.35rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.clock[data-layout='side'] .bar-main { margin: 0.35rem 0; }
+.bar-main:active { filter: brightness(0.85); }
+@media (max-height: 380px) {
+  .clock[data-layout='side'] .bar-btn { min-height: 40px; font-size: 0.68rem; gap: 1px; }
+  .clock[data-layout='side'] .bar-main { width: 56px; height: 56px; }
+}
