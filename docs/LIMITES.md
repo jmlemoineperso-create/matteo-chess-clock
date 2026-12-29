@@ -14,6 +14,7 @@
 
 - **iPhone et iPad** : pas de vibration depuis le web. Pas de plein écran par bouton sur iPhone, mais l'application installée s'affiche sans barre de navigateur. Le mode silencieux de l'appareil peut couper les sons.
 - **Android, version APK** : l'écran allumé, le plein écran et l'enregistrement des fichiers passent par Android. La taille de texte du système n'est pas appliquée. L'autorisation Internet est déclarée car le composant d'affichage d'Android l'exige habituellement ; l'application ne contacte aucun serveur. Les données ne sont pas incluses dans la sauvegarde Google.
+- **Installation d'un APK** : Google étend progressivement, à partir de janvier 2027, la vérification des développeurs aux applications installées hors du Play Store. Android pourra demander une confirmation supplémentaire. La version web n'est pas concernée.
 - **Luminosité** : une page web ne peut qu'assombrir son affichage, pas dépasser le réglage de l'appareil.
 - **Orientation** : l'application suit l'appareil. Elle ne verrouille pas la rotation ; choisissez « Face à face » ou « Côte à côte » dans les réglages pour fixer la disposition.
 - **Stockage** : les données restent dans le navigateur de chaque appareil, sans synchronisation. Effacer les données du site les supprime, et le système peut le faire s'il manque de place. Exportez l'historique qui compte.
