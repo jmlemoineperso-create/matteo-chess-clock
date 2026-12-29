@@ -7,11 +7,13 @@ const groups = Map.groupBy(u, (t) => t.ancestorTitles[0])
 const specs = []
 const walk = (s) => { s.specs?.forEach((x) => x.tests.forEach((t) => specs.push({ title: x.title, project: t.projectName, ok: x.ok }))); s.suites?.forEach(walk) }
 e2e.suites.forEach(walk)
+const others = ['safari', 'firefox'].map((n) => [n, specs.filter((s) => s.project === n)]).filter(([, l]) => l.length)
+const chromium = specs.filter((s) => s.project !== 'safari' && s.project !== 'firefox')
 const flows = specs.filter((s) => s.project === 'parcours')
-const screens = Map.groupBy(specs.filter((s) => s.project !== 'parcours'), (s) => s.project)
+const screens = Map.groupBy(chromium.filter((s) => s.project !== 'parcours'), (s) => s.project)
 const mark = (ok) => (ok ? 'Réussi' : '**Échec**')
 const okU = u.filter((t) => t.status === 'passed').length
-const okE = specs.filter((s) => s.ok).length
+const okE = chromium.filter((s) => s.ok).length
 writeFileSync('docs/RAPPORT-TESTS.md', `# Rapport de tests
 
 Série du ${new Date(unit.startTime).toLocaleDateString('fr-FR', { dateStyle: 'long', timeZone: 'Europe/Paris' })}.
@@ -19,12 +21,11 @@ Série du ${new Date(unit.startTime).toLocaleDateString('fr-FR', { dateStyle: 'l
 | Série | Réussis | Total |
 |---|---|---|
 | Moteur, horloge simulée | ${okU} | ${u.length} |
-| Application complète dans Chromium | ${okE} | ${specs.length} |
+| Application complète dans Chromium | ${okE} | ${chromium.length} |${others.map(([n, l]) => `\n| Application complète dans ${n === 'safari' ? 'WebKit, moteur de Safari' : 'Firefox'} | ${l.filter((s) => s.ok).length} | ${l.length} |`).join('')}
 
 ## Ce qui n'a pas été testé
 
-- **Aucun appareil réel** : les formats iPhone, iPad et Android sont simulés à leurs dimensions, dans Chromium.
-- **Safari (WebKit) et Firefox** : non lancés dans cette série. \`BROWSERS=all npm run test:e2e\` les ajoute, et la mise en ligne par GitHub Actions les exécute.
+- **Aucun appareil réel** : les formats iPhone, iPad et Android sont simulés à leurs dimensions. WebKit sous Linux est le moteur de Safari, pas Safari lui-même.
 - **Veille de l'appareil** : simulée par un écart entre les deux horloges, pas par une vraie mise en veille.
 - **Sons, vibrations et maintien de l'écran allumé** : à vérifier à la main sur chaque appareil.
 
@@ -44,4 +45,4 @@ Sur chaque format, les six thèmes sont vérifiés : rien ne dépasse, les chiff
 |---|---|
 ${[...screens].map(([p, t]) => `| ${p} | ${t.filter((x) => x.ok).length} sur ${t.length} |`).join('\n')}
 `)
-console.log(okU, u.length, okE, specs.length)
+console.log(okU, u.length, okE, chromium.length)

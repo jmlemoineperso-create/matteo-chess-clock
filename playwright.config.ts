@@ -37,7 +37,7 @@ export default defineConfig({
     ...(process.env.BROWSERS === 'all'
       ? [
           { name: 'safari', use: { ...devices['iPhone 15'] } },
-          { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+          { name: 'firefox', use: { ...devices['Desktop Firefox'], hasTouch: true } },
         ]
       : []),
   ],

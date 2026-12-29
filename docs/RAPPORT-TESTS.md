@@ -6,11 +6,12 @@ Série du 29 décembre 2026.
 |---|---|---|
 | Moteur, horloge simulée | 66 | 66 |
 | Application complète dans Chromium | 98 | 98 |
+| Application complète dans WebKit, moteur de Safari (format iPhone 15) | 35 | 35 |
+| Application complète dans Firefox (ordinateur) | 35 | 35 |
 
 ## Ce qui n'a pas été testé
 
-- **Aucun appareil réel** : les formats iPhone, iPad et Android sont simulés à leurs dimensions, dans Chromium.
-- **Safari (WebKit) et Firefox** : non lancés dans cette série. `BROWSERS=all npm run test:e2e` les ajoute, et la mise en ligne par GitHub Actions les exécute.
+- **Aucun appareil réel** : les formats iPhone, iPad et Android sont simulés à leurs dimensions. WebKit sous Linux est le moteur de Safari, pas Safari lui-même.
 - **Veille de l'appareil** : simulée par un écart entre les deux horloges, pas par une vraie mise en veille.
 - **Sons, vibrations et maintien de l'écran allumé** : à vérifier à la main sur chaque appareil.
 
@@ -131,6 +132,8 @@ Série du 29 décembre 2026.
 - Réussi : utilise l’horodatage de l’appui, sauf valeur aberrante
 
 ## Parcours dans l'application
+
+Résultats dans Chromium. Les mêmes parcours réussissent dans WebKit et Firefox.
 
 - Réussi : veille de l’appareil : temps réintégré, signalé et remboursable
 - Réussi : veille avec l’option de mise en pause
